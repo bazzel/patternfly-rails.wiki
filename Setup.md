@@ -52,7 +52,7 @@ $icon-font-path: $font-path;
 $img-path:       "~patternfly/dist/img/";
 ```
 
-* Copy the content of `node_modules/patternfly/dist/sass/_patternfly.scss` and edit *all* `@import`s by adding a `~` (tilde) to the paths. You also need to edit the import for font-awesome by adding an underscore to it(why?).
+* Copy the content of `node_modules/patternfly/dist/sass/_patternfly.scss` and edit *all* `@import`'s by adding a `~` (tilde) to the paths. You also need to edit the import for font-awesome by adding an underscore to it (why?).
 
 Your file should look like this:
 
