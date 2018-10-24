@@ -1,11 +1,9 @@
-Make sure you setup PatternFly properly.
-
+* Make sure you [[setup|Setup]] PatternFly properly.
 * Scaffold a resource:
 ```
 $ bin/rails generate scaffold post title:string body:text published:boolean
 $ bin/rails db:migrate
 ```
-
 * Make sure a [container|https://getbootstrap.com/docs/3.3/css/#overview-container] is added to the page:
 
 ```
