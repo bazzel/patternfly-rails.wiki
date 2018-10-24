@@ -88,3 +88,71 @@ $img-path:       "/img/";
 ...
 ```
 
+* Add the stylesheet to the head section in your layout file and remove the `stylesheet_link_tag`:
+
+```
+# app/views/layouts/application.html.erb
+...
+<head>
+  ...
+  <%= stylesheet_pack_tag 'patternfly' %>
+  ...
+</head>
+...
+```
+
+I had to make one more adjustment to avoid an error when starting the webpack-dev-server by removing `postcss-cssnext` from `.postcssrc.yml` (which is hidden in the root of your Rails project):
+
+```
+# .postcssrc.yml
+plugins:
+  postcss-import: {}
+```
+
+You should now be able to start the webpack dev server without errors:
+
+```
+$ bin/webpack-dev-server
+```
+
+## Adding scripts
+
+* Add jQuery and edit `config/webpack/environment.js`:
+```
+$ yarn add jquery
+```
+
+* Put the following code above `module.exports = environment`:
+```
+// config/webpack/environment.js
+const webpack = require('webpack')
+
+environment.plugins.prepend(
+  'Provide',
+  new webpack.ProvidePlugin({
+    $: 'jquery',
+    jQuery: 'jquery',
+    jquery: 'jquery'
+  })
+)
+```
+
+* Bootstrap is already included though PatternFly, but we need to it into the `application.js`:
+
+```
+// app/javascript/packs/application.js
+import 'bootstrap/dist/js/bootstrap';
+```
+
+* Add the `application.js` to the head section in your layout file:
+
+```
+# app/views/layouts/application.html.erb
+...
+<head>
+  ...
+  <%= javascript_pack_tag 'application' %>
+  ...
+</head>
+...
+```
