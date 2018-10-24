@@ -156,3 +156,7 @@ import 'bootstrap/dist/js/bootstrap';
 </head>
 ...
 ```
+
+## You're good to go!
+
+That's 'all' you have to do to setup PatternFly. You can now start up your Rails server of create scaffold a resource to see PatternFly at work.
