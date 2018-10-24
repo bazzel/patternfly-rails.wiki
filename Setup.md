@@ -40,15 +40,6 @@ const patternflyConfig = require('./patternfly')
 environment.config.merge(patternflyConfig);
 ```
 
-## Copy assets
-
-We need to copy the fonts and images that are used by PatternFly to the public folder to avoid errors and/or 404's.
-
-```
-$ cp -r node_modules/patternfly/dist/fonts public
-$ cp -r node_modules/patternfly/dist/img public
-```
-
 ## Create and add the stylesheet
 
 * Create `app/javascript/packs/patternfly.scss`
@@ -56,9 +47,9 @@ $ cp -r node_modules/patternfly/dist/img public
 
 ```
 /* app/javascript/packs/patternfly.scss */
-$font-path:      "/fonts/";
+$font-path:      "~patternfly/dist/fonts/";
 $icon-font-path: $font-path;
-$img-path:       "/img/";
+$img-path:       "~patternfly/dist/img/";
 ```
 
 * Copy the content of `node_modules/patternfly/dist/sass/_patternfly.scss` and edit *all* `@import`s by adding a `~` (tilde) to the paths. You also need to edit the import for font-awesome by adding an underscore to it(why?).
