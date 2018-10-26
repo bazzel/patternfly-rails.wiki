@@ -42,11 +42,30 @@ environment.config.merge(patternflyConfig);
 
 ## Create and add the stylesheet
 
-* Create `app/javascript/packs/patternfly.scss`
+* Create `app/javascript/packs/application.scss` and add it to the head section in your layout file and remove the `stylesheet_link_tag`:
+
+```
+# app/views/layouts/application.html.erb
+...
+<head>
+  ...
+  <%= stylesheet_pack_tag 'application' %>
+  ...
+</head>
+...
+```
+* Add the following (not yet existing, but we'll get there soon) import to `application.scss`:
+
+```
+// app/javascript/packs/application.scss
+@import '../styles/application';
+```
+
+* Create `app/javascript/styles/application.scss`
 * Adjust the paths to the fonts and images folders by adding the following variables:
 
 ```
-/* app/javascript/packs/patternfly.scss */
+// app/javascript/styles/application.scss
 $font-path:      "~patternfly/dist/fonts/";
 $icon-font-path: $font-path;
 $img-path:       "~patternfly/dist/img/";
@@ -57,7 +76,7 @@ $img-path:       "~patternfly/dist/img/";
 Your file should look like this:
 
 ```
-/* app/javascript/packs/patternfly.scss */
+// app/javascript/styles/application.scss
 $font-path:      "/fonts/";
 $icon-font-path: $font-path;
 $img-path:       "/img/";
@@ -78,21 +97,9 @@ $img-path:       "/img/";
 
 ...
 ```
+> For most of my project I kinda organize my stylesheets using [SMACSS](https://smacss.com). This is not required, so you can choose the structure you want. However, I do advice to split up your SCSS-files to keep them more organized.
 
-* Add the stylesheet to the head section in your layout file and remove the `stylesheet_link_tag`:
-
-```
-# app/views/layouts/application.html.erb
-...
-<head>
-  ...
-  <%= stylesheet_pack_tag 'patternfly' %>
-  ...
-</head>
-...
-```
-
-I had to make one more adjustment to avoid an error when starting the webpack-dev-server by removing `postcss-cssnext` from `.postcssrc.yml` (which is hidden in the root of your Rails project):
+* I had to make one more adjustment to avoid an error when starting the webpack-dev-server by removing `postcss-cssnext` from `.postcssrc.yml` (which is hidden in the root of your Rails project):
 
 ```
 # .postcssrc.yml
