@@ -42,22 +42,22 @@ environment.config.merge(patternflyConfig);
 
 ## Create and add the stylesheet
 
-* Create `app/javascript/packs/application.scss` and add it to the head section in your layout file and remove the `stylesheet_link_tag`:
+* Create `app/javascript/packs/styles.scss` and add it to the head section in your layout file and remove the `stylesheet_link_tag`:
 
 ```
 # app/views/layouts/application.html.erb
 ...
 <head>
   ...
-  <%= stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_pack_tag 'styles', 'data-turbolinks-track': 'reload' %>
   ...
 </head>
 ...
 ```
-* Add the following (not yet existing, but we'll get there soon) import to `application.scss`:
+* Add the following (not yet existing, but we'll get there soon) import to `styles.scss`:
 
 ```
-// app/javascript/packs/application.scss
+// app/javascript/packs/styles.scss
 @import '../styles/application';
 ```
 
