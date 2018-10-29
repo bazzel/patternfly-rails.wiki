@@ -12,5 +12,17 @@ end
 ```
 $ bin/rails db:migrate
 ```
+```
+# app/views/movies/index.html.erb
+<h1>Movies</h1>
+<%= pf_flash %>
+<table class="table table-striped table-bordered">
+  ...
+</table>
+...
 
+# app/views/movies/show.html.erb
+<%= pf_flash %>
+...
+```
 ...
