@@ -1,0 +1,14 @@
+```
+# Gemfile
+gem 'simple_form'
+```
+
+```
+$ bin/rails generate simple_form:install --bootstrap
+```
+
+* Replace `config/initializers/simple_form_bootstrap.rb` (which applies to Bootstrap 4) with `config/initializers/simple_form_pattern_fly.rb`
+* Patch SimpleForm::ErrorNotification, see `config/initializers/extensions/simple_form/error_notification.rb`
+* Extend SimpleForm::FormBuilder, see `config/initializers/extensions/simple_form/form_builder.rb`
+* Add view helper for displaying Flash messages in [PatternFly style](https://www.patternfly.org/pattern-library/communication/inline-notifications/), see `app/helpers/pattern_fly_helper.rb` (which requires `lib/pattern_fly/alert.rb` and `lib/pattern_fly/icons.rb`).
+* Update CSS, see `app/javascript/styles/modules/_form.scss`.
