@@ -25,4 +25,18 @@ $ bin/rails db:migrate
 <%= pf_flash %>
 ...
 ```
-...
+```
+# db/seeds.db
+require 'csv'
+
+filename = Rails.root.join('db/movies.csv')
+
+Movie.destroy_all
+
+CSV.foreach(filename, col_sep: ';', headers: true) do |row|
+  Movie.create row.to_h
+end
+```
+```
+$ bin/rails db:seed
+```
