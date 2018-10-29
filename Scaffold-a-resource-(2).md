@@ -5,7 +5,9 @@ $ bin/rails generate scaffold movie title:string year:integer plot_summary:strin
 ```
 # app/model/movie.rb
 class Movie < ApplicationRecord
-  validates :title, :year, presence: true
+  validates :title, presence: true
+  validates :year, presence: true
+  validates :plot_summary, length: { maximum: 500 }
 end
 ```
 
@@ -17,6 +19,8 @@ $ bin/rails db:migrate
 <h1>Movies</h1>
 <%= pf_flash %>
 <table class="table table-striped table-bordered">
+  ...
+        <td><%= number_to_currency movie.gross_takings %></td>
   ...
 </table>
 ...
