@@ -28,7 +28,11 @@ $ bin/rails db:migrate
 # app/views/movies/show.html.erb
 <%= pf_flash %>
 ...
+
+# app/views/movies/edit.html.erb
+<h1><%= @movie.title_was %></h1>
 ```
+
 ```
 # db/seeds.db
 require 'csv'
