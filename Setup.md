@@ -1,7 +1,7 @@
 ## Create a new project
 
 * [Create a new Rails application](https://github.com/rails/webpacker#installation) with Webpacker added to it and [install PatternFly](https://www.patternfly.org/get-started/setup/).
-  * `yarn add patternfly --dev`
+  * `yarn add patternfly`
 
 ## Setting up PatternFly
 
