@@ -135,12 +135,7 @@ environment.plugins.prepend(
 )
 ```
 
-* Bootstrap is already included though PatternFly, but we need to it into the `application.js`:
-
-```
-// app/javascript/packs/application.js
-import 'bootstrap/dist/js/bootstrap';
-```
+* Bootstrap is already included through PatternFly, but we need to it into the [`app/javascript/packs/application.js`](https://github.com/bazzel/patternfly-rails/blob/master/app/javascript/packs/application.js).
 
 * Add the `application.js` to the head section in your layout file:
 
