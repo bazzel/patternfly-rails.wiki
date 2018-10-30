@@ -11,26 +11,8 @@ Importing the main PatternFly Sass file doesn't work. I think this is caused by 
 
 ### Add the required directories to to the search path
 
-* Create `config/webpack/patternfly.js` and add the following code:
+* Create [`config/webpack/patternfly.js`](https://github.com/bazzel/patternfly-rails/blob/master/config/webpack/patternfly.js).
 
-```
-// config/webpack/patternfly.js
-//
-// Check if these are match the directories in node_modules:
-const paths = [
-  'patternfly/dist/sass',
-  'bootstrap-sass/assets/stylesheets',
-  'font-awesome-sass/assets/stylesheets'
-];
-
-const resolvedModules = paths.map((path) => `node_modules/${path}`);
-
-module.exports = {
-  resolve: {
-    modules: resolvedModules
-  }
-};
-```
 * Edit `config/webpack/environment.js` and put the following code above `module.exports = environment`:
 
 ```
@@ -42,7 +24,7 @@ environment.config.merge(patternflyConfig);
 
 ## Create and add the stylesheet
 
-* Create `app/javascript/packs/styles.scss` and add it to the head section in your layout file and remove the `stylesheet_link_tag`:
+* Create [`app/javascript/packs/styles.scss`](https://github.com/bazzel/patternfly-rails/blob/master/app/javascript/packs/styles.scss):
 
 ```
 # app/views/layouts/application.html.erb
@@ -54,13 +36,6 @@ environment.config.merge(patternflyConfig);
 </head>
 ...
 ```
-* Add the following (not yet existing, but we'll get there soon) import to `styles.scss`:
-
-```
-// app/javascript/packs/styles.scss
-@import '../styles/application';
-```
-
 * Create `app/javascript/styles/application.scss`
 * Adjust the paths to the fonts and images folders by adding the following variables:
 
@@ -115,24 +90,9 @@ $ bin/webpack-dev-server
 
 ## Adding scripts
 
-* Add jQuery and edit `config/webpack/environment.js`:
+* Add jQuery and edit [`config/webpack/environment.js`](https://github.com/bazzel/patternfly-rails/blob/master/config/webpack/environment.js):
 ```
 $ yarn add jquery
-```
-
-* Put the following code above `module.exports = environment`:
-```
-// config/webpack/environment.js
-const webpack = require('webpack')
-
-environment.plugins.prepend(
-  'Provide',
-  new webpack.ProvidePlugin({
-    $: 'jquery',
-    jQuery: 'jquery',
-    jquery: 'jquery'
-  })
-)
 ```
 
 * Bootstrap is already included through PatternFly, but we need to it into the [`app/javascript/packs/application.js`](https://github.com/bazzel/patternfly-rails/blob/master/app/javascript/packs/application.js).
