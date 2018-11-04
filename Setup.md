@@ -90,12 +90,7 @@ $ bin/webpack-dev-server
 
 ## Adding scripts
 
-* Add jQuery and edit [`config/webpack/environment.js`](https://github.com/bazzel/patternfly-rails/blob/master/config/webpack/environment.js):
-```
-$ yarn add jquery
-```
-
-* Bootstrap is already included through PatternFly, but we need to it into the [`app/javascript/packs/application.js`](https://github.com/bazzel/patternfly-rails/blob/master/app/javascript/packs/application.js).
+* Edit [`app/assets/javascripts/application.js`](https://github.com/bazzel/patternfly-rails/blob/master/app/assets/javascripts/application.js)
 
 * Add the `application.js` to the head section in your layout file:
 
@@ -104,7 +99,7 @@ $ yarn add jquery
 ...
 <head>
   ...
-  <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
   ...
 </head>
 ...
