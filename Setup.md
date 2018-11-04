@@ -5,6 +5,8 @@
 
 ## Setting up PatternFly
 
+> I found some issues with the [Vertical Navigation](https://www.patternfly.org/pattern-library/navigation/vertical-navigation/) which doesn't seem to work with [Turbolinks](https://github.com/turbolinks/turbolinks). For now I just disabled Turbolink.
+
 The [PatternFly quickstart](https://github.com/patternfly/patternfly/blob/master/QUICKSTART.md#consuming-patternfly-sass) assumes setting up is quite easy, but I had to make some extra steps.
 
 Importing the main PatternFly Sass file doesn't work. I think this is caused by imports in the main PatternFly file itself and is referencing files that cannot be found. Instead we create our own and luckily we can copy/paste most of the main PatternFly Sass file for this.
